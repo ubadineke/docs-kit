@@ -1,0 +1,59 @@
+---
+title: Theming
+description: How tokens flow into CSS variables, and how to rebrand per project.
+---
+
+# Theming
+
+Every visual decision reads from **tokens** defined in the consumer app's `globals.css` — never the
+engine. Rebranding is editing tokens.
+
+## Token blocks
+
+Each brand is a `[data-theme="…"]` block of CSS variables, with a matching `.dark` variant:
+
+```css globals.css
+[data-theme="plinth"] {
+  --brand: #6366f1;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --bg: #ffffff; --fg: #0b0c10; --muted: #6b7280;
+  --surface: #f8f9fb; --border: #e7e9ee;
+}
+.dark[data-theme="plinth"] {
+  --bg: #0a0b0e; --fg: #e9eaee; /* … */
+}
+```
+
+The active brand is written to `<html data-theme>`; every engine component styles against these
+variables.
+
+<Callout type="info">
+Switch the brand in the top bar — the accent and font change at once. That's the point: one engine,
+many identities.
+</Callout>
+
+## Fonts
+
+Fonts load through `next/font` in the consumer app and are exposed as CSS variables. A theme's
+`--font-sans` points at whichever family it wants:
+
+```ts src/theme/fonts.ts
+import { Inter, Sora } from 'next/font/google';
+export const inter = Inter({ variable: '--font-inter', subsets: ['latin'] });
+export const sora  = Sora({ variable: '--font-sora', subsets: ['latin'] });
+```
+
+## Light and dark
+
+Dark mode is a `.dark` class on `<html>`, toggled from the top bar and persisted to `localStorage`.
+Because each theme declares both palettes, light/dark is per-brand — not global.
+
+<Tabs>
+  <Tab title="Add a brand">
+    Add a `[data-theme="mybrand"]` block (and its `.dark` variant) in `globals.css`, then add
+    `{ id: 'mybrand', label: 'My Brand', swatch: '#…' }` to the theme list.
+  </Tab>
+  <Tab title="Change a font">
+    Load another family via `next/font` and point `--font-sans` at it. Zero layout code.
+  </Tab>
+</Tabs>

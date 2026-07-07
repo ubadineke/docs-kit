@@ -1,0 +1,86 @@
+---
+title: Quickstart
+description: Install the engine, add a page, and run the docs site.
+---
+
+# Quickstart
+
+Stand up a docs site on the engine.
+
+## Install
+
+Add the engine and enable transpilation of its source:
+
+<CodeGroup>
+```bash pnpm
+pnpm add docs-kit
+```
+
+```ts next.config.ts
+import type { NextConfig } from 'next';
+const nextConfig: NextConfig = { transpilePackages: ['docs-kit'] };
+export default nextConfig;
+```
+</CodeGroup>
+
+## Wire the shell
+
+Your app provides thin route files that call the engine:
+
+```tsx src/app/layout.tsx
+import 'docs-kit/styles.css';
+import { DocsConfigProvider, TopBar, themeScript } from 'docs-kit';
+import { docsConfig } from '../../docs.config';
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en" data-theme="plinth">
+      <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
+      <body>
+        <DocsConfigProvider config={docsConfig}>
+          <TopBar />
+          <main>{children}</main>
+        </DocsConfigProvider>
+      </body>
+    </html>
+  );
+}
+```
+
+<Callout type="info">
+The docs page, sidebar, search, and API playground are all engine components — see the routes in
+`examples/starter/src/app` for the full (small) set.
+</Callout>
+
+## Add a page
+
+<Steps>
+  <Step title="Create the MDX file">
+    Add `content/guides/webhooks.mdx` with frontmatter:
+
+    ```mdx
+    ---
+    title: Webhooks
+    description: Receive events in real time.
+    ---
+
+    # Webhooks
+    ```
+  </Step>
+  <Step title="Register it in the nav">
+    ```ts docs.config.ts
+    { group: 'Guides', items: [{ title: 'Webhooks', slug: 'guides/webhooks' }] }
+    ```
+  </Step>
+  <Step title="Rebuild search">
+    ```bash
+    pnpm build:search
+    ```
+    The page now appears in the sidebar at `/docs/guides/webhooks` and in ⌘K search.
+  </Step>
+</Steps>
+
+<Callout type="warning">
+Search reads a static index. The `prebuild` hook regenerates it on every build; in dev, restart or
+run `pnpm build:search` after adding pages.
+</Callout>

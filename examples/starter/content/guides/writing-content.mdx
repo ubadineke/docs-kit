@@ -1,0 +1,51 @@
+---
+title: Writing content
+description: Frontmatter, the navigation tree, and internal links.
+---
+
+# Writing content
+
+Pages are `.mdx` files under `content/`. The slug is the path without the extension, and the URL is
+`/docs/<slug>`.
+
+## Frontmatter
+
+Every page needs a `title`; `description` is recommended (used for SEO and search):
+
+```mdx
+---
+title: Receiving webhooks
+description: Verify signatures and handle retries.
+---
+```
+
+## Navigation
+
+The sidebar comes entirely from `docs.config.ts` — the file order is the page order, and groups are
+rendered as sidebar sections:
+
+```ts
+nav: [
+  { group: 'Guides', items: [
+    { title: 'Card billing', slug: 'guides/card-billing' },
+    { title: 'Webhooks', slug: 'guides/webhooks' },
+  ]},
+]
+```
+
+<Callout type="info">
+Prev/next links at the bottom of each page follow this same order automatically.
+</Callout>
+
+## Internal links
+
+Link to other docs with their `/docs/<slug>` URL:
+
+```mdx
+See [receiving webhooks](/docs/guides/webhooks) for the full flow.
+```
+
+<Callout type="success">
+Migrating from another tool? Its callout components (`Note`, `Warning`, `Tip`, `Info`) are aliased to
+the engine's `Callout`, so most content moves over untouched.
+</Callout>

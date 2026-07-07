@@ -1,0 +1,41 @@
+{
+  "name": "docs-kit",
+  "version": "0.1.0",
+  "description": "A detachable, own-every-pixel documentation engine — MDX, theming, smart search, API playground.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./server": "./src/server.ts",
+    "./styles.css": "./src/styles.css"
+  },
+  "bin": {
+    "docs-kit-search": "./bin/build-search-index.mjs"
+  },
+  "files": ["src", "bin"],
+  "dependencies": {
+    "@orama/orama": "^3.1.18",
+    "@scalar/api-reference-react": "^0.9.53",
+    "clsx": "^2.1.1",
+    "cmdk": "^1.1.1",
+    "github-slugger": "^2.0.0",
+    "gray-matter": "^4.0.3",
+    "lucide-react": "^1.23.0",
+    "next-mdx-remote": "^6.0.0",
+    "rehype-autolink-headings": "^7.1.0",
+    "rehype-pretty-code": "^0.14.3",
+    "rehype-slug": "^6.0.0",
+    "remark-gfm": "^4.0.1",
+    "shiki": "^4.3.1"
+  },
+  "peerDependencies": {
+    "next": ">=15",
+    "react": ">=19",
+    "react-dom": ">=19"
+  },
+  "devDependencies": {
+    "@types/mdx": "^2.0.14",
+    "@types/node": "^20",
+    "@types/react": "^19"
+  }
+}

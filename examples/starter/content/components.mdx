@@ -1,0 +1,89 @@
+---
+title: Components
+description: Every MDX component the engine ships, shown live.
+---
+
+# Components
+
+The engine ships a set of authoring components usable directly in MDX. Here they are, live.
+
+## Callouts
+
+<Callout type="info">Informational aside — context the reader should notice.</Callout>
+<Callout type="success">Something worked, or a recommended path.</Callout>
+<Callout type="warning">A caveat or gotcha worth flagging.</Callout>
+<Callout type="danger">A destructive or irreversible action.</Callout>
+
+Aliases `Note`, `Info`, `Tip`, `Check`, and `Warning` map to these — handy when migrating.
+
+## Cards
+
+<CardGroup cols={2}>
+  <Card title="With an icon" icon="sparkles">
+    Cards group a title, an icon, and a short description.
+  </Card>
+  <Card title="A linked card" icon="rocket" href="/docs/quickstart">
+    Add `href` to make the whole card a link.
+  </Card>
+</CardGroup>
+
+## Tabs
+
+<Tabs>
+  <Tab title="macOS">
+    ```bash
+    brew install something
+    ```
+  </Tab>
+  <Tab title="Linux">
+    ```bash
+    apt install something
+    ```
+  </Tab>
+</Tabs>
+
+## Code groups
+
+<CodeGroup>
+```ts request.ts
+await fetch('/api/thing', { method: 'POST' });
+```
+
+```py request.py
+requests.post('/api/thing')
+```
+</CodeGroup>
+
+## Steps
+
+<Steps>
+  <Step title="Do the first thing">The stepper numbers each step and draws the connector.</Step>
+  <Step title="Then the next">Great for quickstarts and setup flows.</Step>
+</Steps>
+
+## Accordions
+
+<AccordionGroup>
+  <Accordion title="What is progressive disclosure?">
+    Hide detail until the reader asks for it. Accordions keep a page scannable while still complete.
+  </Accordion>
+  <Accordion title="When should I use one?">
+    For FAQs, edge cases, and optional depth that would otherwise bloat the main flow.
+  </Accordion>
+</AccordionGroup>
+
+## Field docs
+
+<ResponseField name="id" type="string" required>
+  The object's unique identifier.
+</ResponseField>
+<ResponseField name="created_at" type="string" default="now">
+  ISO-8601 timestamp of creation.
+</ResponseField>
+
+## Prose
+
+Regular prose renders with tuned typography. Inline `code` stands out, [links](/docs/introduction)
+carry the accent color, and lists, quotes, and tables all get sensible styling.
+
+> Blockquotes are styled with an accent border — good for emphasis or citation.

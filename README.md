@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Docs Kit
 
-## Getting Started
+A detachable, own-every-pixel documentation engine — Mintlify-style, but you own the code. MDX
+content, token-driven theming, in-browser smart search, and an API playground.
 
-First, run the development server:
+Built with Next.js (App Router) · TypeScript · Tailwind v4 · MDX · Shiki · Orama · Scalar.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Structure
+
+This is a pnpm workspace. The **engine** is a reusable package with **no project content**; a
+**consumer app** supplies content + config + theme and installs the engine.
+
+```
+docs-kit/
+├─ packages/docs-kit/     ← the engine (published as "docs-kit"): components, theming,
+│                            search, MDX rendering, config context. No content.
+├─ examples/starter/      ← a consumer app. Its own docs ARE the engine's usage docs.
+│                            Only content/ + docs.config.ts + theme tokens are project-specific.
+└─ _plinth-docs/          ← Plinth's migrated docs, held to re-add later as a consumer.
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Run it
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+pnpm install
+pnpm dev          # runs examples/starter on :3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Apply the engine to any project
 
-## Learn More
+1. `pnpm add docs-kit` and set `transpilePackages: ['docs-kit']` in `next.config.ts`.
+2. Add `docs.config.ts` (name, nav) and `content/*.mdx`.
+3. Define theme tokens in `globals.css` (`[data-theme="…"]` blocks) and import `docs-kit/styles.css`.
+4. Add the thin route files that call the engine — copy them from `examples/starter/src/app`.
 
-To learn more about Next.js, take a look at the following resources:
+The engine never imports project config: the app passes it via `<DocsConfigProvider>` (client) and
+directly to server helpers (`compileDoc`, `getPrevNext`). Content is read from the app's own `content/`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Engine API (import from `docs-kit`)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Components: `TopBar`, `Sidebar`, `TableOfContents`, `Pagination`, `Search`, `ThemeControls`, `ApiPlayground`
+- Config: `DocsConfigProvider`, `useDocsConfig`, `getPrevNext`, `flatNav`, types `DocsConfig`/`NavItem`
+- Misc: `themeScript`, `getToc`, `THEMES`
 
-## Deploy on Vercel
+### Server helpers (import from `docs-kit/server`)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `readDoc`, `getAllSlugs`, `compileDoc`, `getToc`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Search
+
+The engine ships a `docs-kit-search` bin. Wire it in the consumer's `package.json`:
+`"prebuild": "docs-kit-search"` — it builds `public/search-index.json` from the app's `content/`.
+
+## Authoring components
+
+`Callout` (+ `Note`/`Warning`/`Info`/`Tip`/`Check` aliases), `Card`/`CardGroup`, `Tabs`/`Tab`,
+`CodeGroup`, `Steps`/`Step`, `Accordion`/`AccordionGroup`, `ParamField`/`ResponseField`.
+
+## Publishing note
+
+For workspace/file use the engine consumes as source (via `transpilePackages`). To publish to npm,
+add a build step (e.g. tsup) and ship compiled JS + CSS; the exports map already points at `.`,
+`./server`, and `./styles.css`.
+
+## Not yet included
+
+- **Ask-AI** (Claude Q&A over the docs) — planned; slots in as an `/api/ask` route + chat widget.

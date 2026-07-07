@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+/* Include the engine's component classes in this app's Tailwind build. */
+@source "../../../../packages/docs-kit/src";
+
+/* Class-based dark mode (toggled on <html>), not prefers-color-scheme. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Semantic tokens → Tailwind utilities. The engine styles against these; never raw hex. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-brand: var(--brand);
+  --color-brand-contrast: var(--brand-contrast);
+  --color-brand-soft: var(--brand-soft);
+
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  --radius: 0.625rem;
+}
+
+/* ── Theme: Indigo (default) ──────────────────────────────────────────────── */
+:root,
+[data-theme="indigo"] {
+  --brand: #6366f1;
+  --brand-contrast: #ffffff;
+  --brand-soft: color-mix(in oklab, #6366f1 12%, transparent);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --bg: #ffffff;
+  --fg: #0b0c10;
+  --muted: #6b7280;
+  --surface: #f8f9fb;
+  --border: #e7e9ee;
+}
+.dark[data-theme="indigo"] {
+  --brand: #818cf8;
+  --brand-soft: color-mix(in oklab, #818cf8 16%, transparent);
+  --bg: #0a0b0e;
+  --fg: #e9eaee;
+  --muted: #9aa1ad;
+  --surface: #121319;
+  --border: #23262f;
+}
+
+/* ── Theme: Aurora ────────────────────────────────────────────────────────── */
+[data-theme="aurora"] {
+  --brand: #10b981;
+  --brand-contrast: #04231a;
+  --brand-soft: color-mix(in oklab, #10b981 14%, transparent);
+  --font-sans: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --bg: #fbfefc;
+  --fg: #06110d;
+  --muted: #577066;
+  --surface: #f1f9f5;
+  --border: #dcece3;
+}
+.dark[data-theme="aurora"] {
+  --brand: #34d399;
+  --brand-contrast: #04231a;
+  --brand-soft: color-mix(in oklab, #34d399 16%, transparent);
+  --bg: #04120c;
+  --fg: #e6f6ee;
+  --muted: #8bb3a2;
+  --surface: #08201a;
+  --border: #123527;
+}
+
+* { border-color: var(--border); }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}

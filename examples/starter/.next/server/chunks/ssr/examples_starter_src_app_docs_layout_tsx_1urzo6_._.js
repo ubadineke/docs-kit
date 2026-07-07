@@ -1,0 +1,3 @@
+module.exports=[28322,a=>{"use strict";var b=a.i(57155);a.i(12523);var c=a.i(53407);a.s(["default",0,function({children:a}){return(0,b.jsxs)("div",{className:"mx-auto flex max-w-[90rem] gap-8 px-4 md:px-6",children:[(0,b.jsx)(c.Sidebar,{}),(0,b.jsx)("div",{className:"min-w-0 flex-1",children:a})]})}])},63531,a=>{a.n(a.i(28322))}];
+
+//# sourceMappingURL=examples_starter_src_app_docs_layout_tsx_1urzo6_._.js.map

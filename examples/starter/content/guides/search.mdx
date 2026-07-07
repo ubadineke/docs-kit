@@ -1,0 +1,39 @@
+---
+title: Smart search
+description: How the in-browser search index is built and stays fast.
+---
+
+# Smart search
+
+Search runs entirely in the browser against a static index built from your content — no server, no
+per-query cost, instant results.
+
+## How it works
+
+<CodeGroup>
+```txt Pipeline
+content/*.mdx
+   ↓  docs-kit-search  (prebuild hook)
+public/search-index.json
+   ↓  loaded on first ⌘K
+Orama in-memory index
+```
+</CodeGroup>
+
+The engine ships a `docs-kit-search` command that walks every MDX file, strips formatting, and emits
+a compact JSON of records. On the first search the client loads it into
+[Orama](https://oramasearch.com) — a typo-tolerant full-text index — and queries it in memory.
+
+<Callout type="info">
+Because the index is static, search works on any static host and adds no runtime infrastructure.
+</Callout>
+
+## Ranking
+
+Matches on the title outrank headings, and headings outrank body text. Typos are tolerated, so
+`webhok` still finds **Webhooks**.
+
+<Card title="Try it" icon="search">
+  Press <kbd>⌘</kbd> <kbd>K</kbd> and search for "theme" or "token" — ranked results come straight
+  from this index.
+</Card>

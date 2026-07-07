@@ -1,0 +1,10 @@
+var R=require("../../chunks/ssr/[turbopack]_runtime.js")("server/app/_global-error/page.js")
+R.c("server/chunks/ssr/[root-of-the-server]__1zmqtzs._.js")
+R.c("server/chunks/ssr/1xdy_next_dist_20oxyd8._.js")
+R.c("server/chunks/ssr/1xdy_next_dist_esm_build_templates_app-page_10few1l.js")
+R.c("server/chunks/ssr/[root-of-the-server]__0hbr1d4._.js")
+R.c("server/chunks/ssr/[root-of-the-server]__19v67gt._.js")
+R.c("server/chunks/ssr/1xdy_next_dist_client_components_builtin_global-error_1qppa88.js")
+R.c("server/chunks/ssr/examples_starter__next-internal_server_app__global-error_page_actions_08o_hxv.js")
+R.m(5705)
+module.exports=R.m(5705).exports

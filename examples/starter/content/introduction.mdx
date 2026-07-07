@@ -1,0 +1,49 @@
+---
+title: Introduction
+description: A detachable docs engine you own end to end — smart search, deep theming, and an API playground.
+---
+
+# Introduction
+
+**Docs Kit** is a documentation engine you own outright. Content is plain MDX, every pixel is
+themeable through tokens, search runs in the browser, and the engine installs as **one package** you
+point at any project.
+
+<Callout type="info">
+This site *is* the engine documenting itself — a thin consumer app under `examples/starter`. Press
+<kbd>⌘</kbd> <kbd>K</kbd> to search, or use the theme switcher in the top bar.
+</Callout>
+
+## Engine vs. consumer
+
+The kit is split so the engine never knows about any specific project:
+
+<CardGroup cols={2}>
+  <Card title="The engine" icon="blocks">
+    `packages/docs-kit` — components, theming, search, MDX rendering. Reusable, published as `docs-kit`. No content.
+  </Card>
+  <Card title="A consumer" icon="rocket">
+    An app that installs the engine and supplies only `content/`, `docs.config.ts`, and theme tokens.
+  </Card>
+</CardGroup>
+
+## Applying it to a project
+
+Add the package, drop in a config and content, and wire a handful of thin route files:
+
+```ts docs.config.ts
+import type { DocsConfig } from 'docs-kit';
+
+export const docsConfig: DocsConfig = {
+  name: 'My Project',
+  description: '…',
+  logo: { text: 'My Project', emoji: '◆' },
+  nav: [{ group: 'Start', items: [{ title: 'Intro', slug: 'introduction' }] }],
+};
+```
+
+Everything else — layout, search, rendering — comes from the engine.
+
+<Card title="Quickstart" icon="rocket" href="/docs/quickstart">
+  Install the engine and stand up a docs site.
+</Card>
